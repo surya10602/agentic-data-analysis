@@ -1,0 +1,10 @@
+pandas
+numpy
+langchain
+langchain-groq
+langchain-experimental
+streamlit
+python-dotenv
+matplotlib
+scipy
+tabulate
