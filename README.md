@@ -4,34 +4,32 @@ A standard Agentic RAG (Retrieval-Augmented Generation) system tailored for tabu
 ## Architecture
 The system follows a modular architecture where an LLM (Large Language Model) acts as the reasoning engine to select and execute Python tools.
 
-User Interface (Streamlit): Captures natural language queries (e.g., "Find anomalies in cycle time").
+**User Interface (Streamlit):** Captures natural language queries (e.g., "Find anomalies in cycle time").
 
-LangChain Agent: The "brain" of the system. It parses the user's intent and determines which tool or Python operation is needed.
+**LangChain Agent:** The "brain" of the system. It parses the user's intent and determines which tool or Python operation is needed.
 
-Model: llama-3.1-8b-instant (via Groq API) for high-speed, low-latency inference.
+**Tool Layer (Pandas/Python):**
 
-Tool Layer (Pandas/Python):
+- Anomaly Detection: Uses Z-score analysis to identify outliers.
 
-Anomaly Detection: Uses Z-score analysis to identify outliers.
+- Aggregation: Calculates mean, median, and sum.
 
-Aggregation: Calculates mean, median, and sum.
+- Correlation: Computes Pearson correlation coefficients.
 
-Correlation: Computes Pearson correlation coefficients.
+- Visualization: Generates Matplotlib charts (saved as static images to support headless execution).
 
-Visualization: Generates Matplotlib charts (saved as static images to support headless execution).
-
-Response: The agent interprets the tool's raw output and generates a conversational response for the user.
+- Response: The agent interprets the tool's raw output and generates a conversational response for the user.
 
 ## Features
-Natural Language Querying: Ask questions in plain English.
+- **Natural Language Querying:** Ask questions in plain English.
 
-Anomaly Detection: Automatically identifies data points deviating significantly (Z-score > 3) from the norm.
+- **Anomaly Detection:** Automatically identifies data points deviating significantly (Z-score > 3) from the norm.
 
-Statistical Analysis: Instant calculation of averages, sums, and correlations between metrics.
+- **Statistical Analysis:** Instant calculation of averages, sums, and correlations between metrics.
 
-Data Visualization: Generates and displays bar charts and plots directly in the chat interface.
+- **Data Visualization:** Generates and displays bar charts and plots directly in the chat interface.
 
-Secure Configuration: Uses environment variables (.env) for API key management.
+- **Secure Configuration:** Uses environment variables (.env) for API key management.
 
 ## Tech Stack
 Language: Python 3.8+
@@ -51,7 +49,7 @@ Visualization: Matplotlib
 1. Clone the Repository
 ``` Bash
 git clone <repository_url>
-cd agent_project
+cd agentic-data-analysis
 ```
 2. Install Dependencies
 ``` Bash
